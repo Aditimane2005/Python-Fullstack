@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Grid Assignment</title>
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    display: grid;
+    height: 100vh;
+    gap: 10px;
+
+    grid-template-areas:
+        "header header header"
+        "navbar navbar navbar"
+        "sidebar main rightbar"
+        "footer footer footer";
+
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: 100px 60px 1fr 80px;
+}
+
+.header {
+    grid-area: header;
+    background-color: brown;
+}
+
+.navbar {
+    grid-area: navbar;
+    background-color: blueviolet;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background-color: aqua;
+}
+
+.main {
+    grid-area: main;
+    background-color: lightblue;
+    text-align: center;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.rightbar {
+    grid-area: rightbar;
+    background-color: lightgreen;
+}
+
+.footer {
+    grid-area: footer;
+    background-color: black;
+    color: white;
+}
+
+.header, .navbar, .sidebar, .main, .rightbar, .footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media screen and (max-width: 600px) {
+
+    .container {
+        height: auto;
+
+        grid-template-areas:
+            "header"
+            "navbar"
+            "sidebar"
+            "main"
+            "rightbar"
+            "footer";
+
+        grid-template-columns: 1fr;
+        grid-template-rows: 80px 60px 150px 250px 150px 80px;
+    }
+
+}
+
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="header">Header</header>
+
+        <nav class="navbar">Navbar</nav>
+
+        <aside class="sidebar">Sidebar</aside>
+
+        <main class="main">
+            <h2>Main Content</h2>
+            <p>Welcome to CSS Grid Layout</p>
+        </main>
+
+        <aside class="rightbar">Right Sidebar</aside>
+
+        <footer class="footer">Footer</footer>
+
+    </div>
+
+</body>
+</html>
